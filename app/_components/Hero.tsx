@@ -340,7 +340,7 @@ export default function Hero() {
 
   return (
     <section
-      className="relative isolate flex h-dvh w-full items-center justify-center overflow-hidden pb-20 pt-20 sm:pb-24 sm:pt-24"
+      className="relative isolate flex h-svh w-full items-center justify-center overflow-hidden pb-20 pt-20 sm:pb-24 sm:pt-24"
       style={{
         backgroundColor: theme.bg,
         transition: `background-color ${THEME_MS}ms ease`,
@@ -376,7 +376,7 @@ export default function Hero() {
       </h1>
 
       {/* layer 10: stage with the 3 sliding lines (above the word) */}
-      <div className="relative z-10 mt-4 h-[68dvh] w-full mix-blend-multiply sm:mt-6">
+      <div className="relative z-10 mt-4 h-[68svh] w-full mix-blend-multiply sm:mt-6">
         {pitch > 0 &&
           slots.map((slot) => (
             <Row
