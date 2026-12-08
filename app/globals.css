@@ -1,26 +1,53 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: var(--font-satoshi), Arial, Helvetica, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  /* Always reserve the scrollbar gutter so content stays centered and
+     doesn't shift sideways between scrolling and non-scrolling pages. */
+  scrollbar-gutter: stable;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  background-color: #faf8f3;
+  color: #1a1410;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* Clip any stray horizontal overflow (vw-based decorative elements,
+     the marquee) without breaking position: sticky. */
+  overflow-x: clip;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Signature Scoop "arch" shape — semicircular dome on top, near-flat bottom. */
+.arch {
+  border-radius: 50% 50% 1.25rem 1.25rem / 46% 46% 4% 4%;
+}
+
+/* Corrugated gelato band used as a section divider. */
+.ribbed {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.07) 0 7px,
+      rgba(255, 255, 255, 0.16) 7px 14px
+    ),
+    linear-gradient(90deg, #cfe3b3 0%, #e7e6a6 33%, #c9d6f0 66%, #f3cdd7 100%);
 }
