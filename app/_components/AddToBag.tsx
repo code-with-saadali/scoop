@@ -41,7 +41,7 @@ export default function AddToBag({ product }: { product: Product }) {
             <button
               key={s}
               onClick={() => setSize(s)}
-              className={`h-11 min-w-11 rounded-full px-4 text-sm font-semibold transition-colors ${
+              className={`h-11 min-w-11 cursor-pointer rounded-full px-4 text-sm font-semibold transition-colors ${
                 size === s
                   ? "bg-[#1a1410] text-white"
                   : "bg-[#1a1410]/5 text-[#1a1410] hover:bg-[#1a1410]/10"
@@ -55,11 +55,11 @@ export default function AddToBag({ product }: { product: Product }) {
 
       {/* Quantity + add */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <div className="flex h-14 items-center justify-between rounded-full bg-[#1a1410]/5 px-2 sm:w-36">
+        <div className="flex h-14 w-36 shrink-0 items-center justify-between rounded-full bg-[#1a1410]/5 px-2">
           <button
             onClick={() => setQty((q) => Math.max(1, q - 1))}
             aria-label="Decrease quantity"
-            className="flex h-10 w-10 items-center justify-center rounded-full text-xl font-semibold text-[#1a1410] transition-colors hover:bg-black/5"
+            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-xl font-semibold text-[#1a1410] transition-colors hover:bg-black/5"
           >
             −
           </button>
@@ -67,7 +67,7 @@ export default function AddToBag({ product }: { product: Product }) {
           <button
             onClick={() => setQty((q) => q + 1)}
             aria-label="Increase quantity"
-            className="flex h-10 w-10 items-center justify-center rounded-full text-xl font-semibold text-[#1a1410] transition-colors hover:bg-black/5"
+            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-xl font-semibold text-[#1a1410] transition-colors hover:bg-black/5"
           >
             +
           </button>
@@ -75,7 +75,7 @@ export default function AddToBag({ product }: { product: Product }) {
 
         <button
           onClick={handleAdd}
-          className="flex h-14 flex-1 items-center justify-center gap-2 rounded-full bg-[#1a1410] pl-7 pr-2 text-base font-semibold text-white transition-transform duration-200 hover:scale-[1.02] active:scale-95"
+          className="flex h-14 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#1a1410] pl-7 pr-2 text-base font-semibold text-white transition-transform duration-200 hover:scale-[1.02] active:scale-95"
         >
           {added ? "Added to bag" : "Add to bag"}
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15">

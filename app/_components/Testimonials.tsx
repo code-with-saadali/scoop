@@ -56,7 +56,7 @@ const receipts: Receipt[] = [
 export default function Testimonials() {
   return (
     <div className="mx-auto max-w-[1550px]">
-      <h2 className="mb-8 text-3xl font-black tracking-tighter text-[#1a1410] sm:mb-12 sm:text-5xl">
+      <h2 className="mb-8 text-2xl font-black tracking-tighter text-[#1a1410] sm:mb-12 sm:text-4xl">
         Overheard at the till
       </h2>
 

@@ -42,7 +42,7 @@ export default function CheckoutPage() {
   return (
     <>
       <main className="min-h-screen px-5 pb-20 pt-28 sm:px-10 sm:pt-36">
-        <div className="mx-auto max-w-[1100px]">
+        <div className="mx-auto max-w-[1550px]">
           {placed ? (
             <div className="mx-auto max-w-lg rounded-[2rem] bg-[#f3efe8] p-10 text-center sm:p-14">
               <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-[#1a1410] text-white">
@@ -82,7 +82,7 @@ export default function CheckoutPage() {
             </div>
           ) : (
             <>
-              <h1 className="mb-8 text-4xl font-black tracking-tighter text-[#1a1410] sm:mb-10 sm:text-6xl">
+              <h1 className="mb-8 text-3xl font-black tracking-tighter text-[#1a1410] sm:mb-10 sm:text-5xl">
                 Checkout
               </h1>
 
@@ -183,7 +183,7 @@ export default function CheckoutPage() {
                   </div>
                   <button
                     type="submit"
-                    className="mt-6 flex h-14 w-full items-center justify-center rounded-full bg-[#1a1410] text-base font-semibold text-white transition-transform hover:scale-[1.02] active:scale-95"
+                    className="mt-6 flex h-14 w-full cursor-pointer items-center justify-center rounded-full bg-[#1a1410] text-base font-semibold text-white transition-transform hover:scale-[1.02] active:scale-95"
                   >
                     Place order · €{grand}
                   </button>

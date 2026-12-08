@@ -45,7 +45,7 @@ export default function SearchView() {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search the freezer"
-          className="min-w-0 flex-1 bg-transparent text-4xl font-black leading-none tracking-tighter text-[#1a1410] outline-none placeholder:text-[#1a1410]/50 sm:text-7xl lg:text-8xl"
+          className="min-w-0 flex-1 bg-transparent text-3xl font-black leading-none tracking-tighter text-[#1a1410] outline-none placeholder:text-[#1a1410]/50 sm:text-5xl lg:text-6xl"
         />
       </label>
 

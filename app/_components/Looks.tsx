@@ -76,7 +76,7 @@ export default function Looks({ heading = true }: { heading?: boolean }) {
     <>
       {heading && (
         <div className="mx-auto max-w-[1550px] px-5 py-14 sm:px-10 sm:py-16">
-          <h2 className="text-4xl font-black leading-none tracking-tighter text-[#1a1410] sm:text-6xl">
+          <h2 className="text-3xl font-black leading-none tracking-tighter text-[#1a1410] sm:text-5xl">
             Shop the look
           </h2>
         </div>
@@ -120,7 +120,7 @@ export default function Looks({ heading = true }: { heading?: boolean }) {
 
               {/* Details */}
               <div className="flex min-h-0 flex-col justify-center lg:pr-6">
-                <h3 className="text-3xl font-black leading-none tracking-tighter text-[#1a1410] sm:text-6xl">
+                <h3 className="text-2xl font-black leading-none tracking-tighter text-[#1a1410] sm:text-5xl">
                   {look.flavour}
                 </h3>
                 <p className="mt-2 max-w-sm text-sm text-[#1a1410]/70 sm:text-lg">

@@ -29,7 +29,7 @@ export default function AddLookButton({ slugs }: { slugs: string[] }) {
   return (
     <button
       onClick={handleClick}
-      className="rounded-full bg-[#1a1410] px-5 py-2.5 text-sm font-semibold text-white transition-transform duration-200 hover:scale-[1.03] active:scale-95 sm:text-base"
+      className="cursor-pointer rounded-full bg-[#1a1410] px-5 py-2.5 text-sm font-semibold text-white transition-transform duration-200 hover:scale-[1.03] active:scale-95 sm:text-base"
     >
       Shop the look
     </button>

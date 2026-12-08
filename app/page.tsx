@@ -1,9 +1,14 @@
+import type { Metadata } from "next";
 import Categories from "./_components/Categories";
 import Hero from "./_components/Hero";
 import Looks from "./_components/Looks";
 import ProductRail from "./_components/ProductRail";
 import Reveal from "./_components/Reveal";
 import Testimonials from "./_components/Testimonials";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (

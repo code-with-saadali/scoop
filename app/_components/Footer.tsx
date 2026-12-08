@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import NewsletterForm from "./NewsletterForm";
 
@@ -56,7 +57,7 @@ export default function Footer() {
       <div className="bg-[#1a1410] text-white">
         {/* Newsletter */}
         <section className="px-4 py-20 text-center sm:py-28">
-          <h2 className="mx-auto max-w-2xl text-5xl font-black leading-[0.95] tracking-tighter sm:text-7xl">
+          <h2 className="mx-auto max-w-2xl text-4xl font-black leading-[0.95] tracking-tighter sm:text-5xl">
             Get the
             <br />
             first scoop
@@ -72,8 +73,18 @@ export default function Footer() {
         <div className="mx-auto max-w-[1550px] px-5 pb-12 sm:px-8">
           <div className="grid grid-cols-2 gap-8 border-t border-white/10 pt-12 sm:grid-cols-4 sm:gap-6">
             <div className="col-span-2 sm:col-span-1">
-              <Link href="/" className="text-3xl font-black tracking-tighter">
-                scoop
+              <Link
+                href="/"
+                aria-label="Scoop — home"
+                className="inline-block transition-opacity duration-200 hover:opacity-70"
+              >
+                <Image
+                  src="/logo-trimmed.png"
+                  alt="Scoop"
+                  width={1842}
+                  height={379}
+                  className="h-6 w-auto [filter:brightness(0)_invert(1)]"
+                />
               </Link>
               <p className="mt-3 max-w-xs text-sm text-white/50">
                 A playful fashion store in gelato colours. Spin the reels, pick a

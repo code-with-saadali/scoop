@@ -4,8 +4,15 @@ import Reveal from "../_components/Reveal";
 import { GELATO, products } from "../_components/catalog";
 
 export const metadata: Metadata = {
-  title: "New in — Scoop",
-  description: "The latest drops, fresh off the rail.",
+  title: "New in",
+  description:
+    "The latest drops, fresh off the rail. New-season jackets, knitwear, tailoring and shoes in gelato colours.",
+  alternates: { canonical: "/new" },
+  openGraph: {
+    title: "New in · Scoop",
+    description: "The latest drops, fresh off the rail.",
+    url: "/new",
+  },
 };
 
 const newArrivals = products.filter((p) => p.isNew);
@@ -19,7 +26,7 @@ export default function NewPage() {
             <p className="text-sm font-semibold uppercase tracking-widest text-[#1a1410]/40">
               Fresh off the rail
             </p>
-            <h1 className="mt-2 text-4xl font-black tracking-tighter text-[#1a1410] sm:text-6xl">
+            <h1 className="mt-2 text-3xl font-black tracking-tighter text-[#1a1410] sm:text-5xl">
               New in
             </h1>
           </header>

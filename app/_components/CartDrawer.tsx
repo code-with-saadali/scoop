@@ -61,7 +61,7 @@ export default function CartDrawer() {
       >
         {/* header */}
         <div className="flex items-start justify-between px-6 pt-6">
-          <h2 className="text-4xl font-black leading-none tracking-tighter text-[#1a1410]">
+          <h2 className="text-3xl font-black leading-none tracking-tighter text-[#1a1410]">
             Your bag <span className="text-[#1a1410]/30">{count}</span>
           </h2>
           <button

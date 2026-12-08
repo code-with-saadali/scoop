@@ -16,8 +16,8 @@ export default function BagPage() {
   return (
     <>
       <main className="min-h-screen px-5 pb-20 pt-28 sm:px-10 sm:pt-36">
-        <div className="mx-auto max-w-[1100px]">
-          <h1 className="mb-8 text-4xl font-black tracking-tighter text-[#1a1410] sm:mb-10 sm:text-6xl">
+        <div className="mx-auto max-w-[1550px]">
+          <h1 className="mb-8 text-3xl font-black tracking-tighter text-[#1a1410] sm:mb-10 sm:text-5xl">
             Your bag
           </h1>
 
@@ -86,7 +86,7 @@ export default function BagPage() {
                                 setQty(it.slug, it.size, it.qty - 1)
                               }
                               aria-label="Decrease quantity"
-                              className="flex h-8 w-8 items-center justify-center rounded-full text-lg font-semibold hover:bg-black/5"
+                              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-lg font-semibold hover:bg-black/5"
                             >
                               −
                             </button>
@@ -98,14 +98,14 @@ export default function BagPage() {
                                 setQty(it.slug, it.size, it.qty + 1)
                               }
                               aria-label="Increase quantity"
-                              className="flex h-8 w-8 items-center justify-center rounded-full text-lg font-semibold hover:bg-black/5"
+                              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-lg font-semibold hover:bg-black/5"
                             >
                               +
                             </button>
                           </div>
                           <button
                             onClick={() => remove(it.slug, it.size)}
-                            className="text-sm font-semibold text-[#1a1410]/50 transition-colors hover:text-[#1a1410]"
+                            className="cursor-pointer text-sm font-semibold text-[#1a1410]/50 transition-colors hover:text-[#1a1410]"
                           >
                             Remove
                           </button>

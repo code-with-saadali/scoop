@@ -23,7 +23,7 @@ export default function ShopGrid() {
             <button
               key={t}
               onClick={() => setFilter(t)}
-              className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-200 ${
+              className={`cursor-pointer rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-200 ${
                 active
                   ? "bg-[#1a1410] text-white"
                   : "bg-[#1a1410]/5 text-[#1a1410] hover:bg-[#1a1410]/10"

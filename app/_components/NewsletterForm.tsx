@@ -29,7 +29,7 @@ export default function NewsletterForm() {
       />
       <button
         type="submit"
-        className="h-full shrink-0 rounded-full bg-[#e4ecbf] px-6 text-sm font-semibold text-[#1a1410] transition-transform hover:scale-[1.03] active:scale-95"
+        className="h-full shrink-0 cursor-pointer rounded-full bg-[#e4ecbf] px-6 text-sm font-semibold text-[#1a1410] transition-transform hover:scale-[1.03] active:scale-95"
       >
         Subscribe
       </button>

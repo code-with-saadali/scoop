@@ -2,8 +2,15 @@ import type { Metadata } from "next";
 import ShopGrid from "../_components/ShopGrid";
 
 export const metadata: Metadata = {
-  title: "Shop — Scoop",
-  description: "Every piece in five gelato colours. Jackets, knitwear, trousers and shoes.",
+  title: "Shop all",
+  description:
+    "Every piece in five gelato colours. Jackets, knitwear, tailoring, trousers and shoes — shop the whole Scoop collection.",
+  alternates: { canonical: "/shop" },
+  openGraph: {
+    title: "Shop all · Scoop",
+    description: "Every piece in five gelato colours.",
+    url: "/shop",
+  },
 };
 
 export default function ShopPage() {
@@ -16,7 +23,7 @@ export default function ShopPage() {
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-3.5-3.5" />
             </svg>
-            <h1 className="text-4xl font-black tracking-tighter text-[#1a1410] sm:text-6xl">
+            <h1 className="text-3xl font-black tracking-tighter text-[#1a1410] sm:text-5xl">
               Search the freezer
             </h1>
           </header>

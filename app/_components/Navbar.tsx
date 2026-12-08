@@ -1,6 +1,7 @@
 // Navbar.tsx
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useCart } from "./CartContext";
@@ -49,9 +50,17 @@ export default function Navbar() {
             <Link
               href="/"
               onClick={() => setOpen(false)}
-              className="text-2xl font-black leading-none tracking-tighter text-[#1a1410] transition-opacity duration-200 hover:opacity-70 sm:text-3xl"
+              aria-label="Scoop — home"
+              className="transition-opacity duration-200 hover:opacity-70"
             >
-              scoop
+              <Image
+                src="/logo-trimmed.png"
+                alt="Scoop"
+                width={1842}
+                height={379}
+                priority
+                className="h-5 w-auto sm:h-6"
+              />
             </Link>
 
             {/* Links (desktop) */}
@@ -95,10 +104,30 @@ export default function Navbar() {
                   setOpen(false);
                   openCart();
                 }}
-                className="flex cursor-pointer items-center gap-3 rounded-full bg-[#1a1410] py-1.5 pl-5 pr-1.5 text-base font-semibold text-white transition-all duration-200 hover:scale-[1.03] active:scale-95 sm:text-lg"
+                aria-label={`Open bag, ${count} item${count === 1 ? "" : "s"}`}
+                className="relative flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#1a1410] p-3 text-white transition-all duration-200 hover:scale-[1.03] active:scale-95 sm:gap-3 sm:py-1.5 sm:pl-5 sm:pr-1.5 sm:text-lg"
               >
-                Bag
-                <span className="flex items-center justify-center rounded-full bg-[#e4ecbf] px-3 py-1 text-sm font-semibold leading-none text-[#1a1410] sm:text-base">
+                {/* Bag icon — mobile */}
+                <svg
+                  className="sm:hidden"
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M6 8h12l-1 12H7L6 8Z" />
+                  <path d="M9 8a3 3 0 0 1 6 0" />
+                </svg>
+                {/* Label — desktop */}
+                <span className="hidden text-base font-semibold sm:inline sm:text-lg">
+                  Bag
+                </span>
+                {/* Count: badge on mobile, pill on desktop */}
+                <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#e4ecbf] px-1 text-xs font-semibold leading-none text-[#1a1410] sm:static sm:h-auto sm:min-w-0 sm:px-3 sm:py-1 sm:text-base">
                   {count}
                 </span>
               </button>

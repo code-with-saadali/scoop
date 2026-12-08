@@ -28,7 +28,7 @@ export default function Categories() {
   return (
     <div className="mx-auto max-w-[1550px]">
       <div className="mb-6 flex items-end justify-between gap-4 sm:mb-10">
-        <h2 className="text-3xl font-black tracking-tighter text-[#1a1410] sm:text-5xl">
+        <h2 className="text-2xl font-black tracking-tighter text-[#1a1410] sm:text-4xl">
           Pick a flavour
         </h2>
         <Link

@@ -7,9 +7,6 @@
 
 html {
   scroll-behavior: smooth;
-  /* Always reserve the scrollbar gutter so content stays centered and
-     doesn't shift sideways between scrolling and non-scrolling pages. */
-  scrollbar-gutter: stable;
 }
 
 body {

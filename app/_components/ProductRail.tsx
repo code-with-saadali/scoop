@@ -39,7 +39,7 @@ export default function ProductRail() {
   return (
     <section className="overflow-x-clip">
       <div className="mx-auto mb-10 flex max-w-[1550px] items-center justify-between gap-4 px-5 sm:mb-14 sm:px-10">
-        <h2 className="text-4xl font-black leading-none tracking-tighter text-[#1a1410] sm:text-6xl lg:text-7xl">
+        <h2 className="text-3xl font-black leading-none tracking-tighter text-[#1a1410] sm:text-5xl">
           Fresh off the rail
         </h2>
         <Link

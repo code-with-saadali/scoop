@@ -2,8 +2,15 @@ import type { Metadata } from "next";
 import Looks from "../_components/Looks";
 
 export const metadata: Metadata = {
-  title: "Looks — Scoop",
-  description: "Five gelato flavours, styled head to toe. Shop the whole look.",
+  title: "Looks",
+  description:
+    "Gelato flavours styled head to toe. Scroll the fitting room and shop a whole look in one tap.",
+  alternates: { canonical: "/looks" },
+  openGraph: {
+    title: "Looks · Scoop",
+    description: "Gelato flavours styled head to toe. Shop the whole look.",
+    url: "/looks",
+  },
 };
 
 export default function LooksPage() {
@@ -11,7 +18,7 @@ export default function LooksPage() {
     <>
       <main className="min-h-screen pt-24 sm:pt-32">
         <header className="px-5 py-12 text-center sm:px-10 sm:py-20">
-          <h1 className="mx-auto max-w-3xl text-5xl font-black leading-[0.95] tracking-tighter text-[#1a1410] sm:text-7xl">
+          <h1 className="mx-auto max-w-3xl text-4xl font-black leading-[0.95] tracking-tighter text-[#1a1410] sm:text-5xl">
             Four flavours,
             <br />
             four looks

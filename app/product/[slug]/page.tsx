@@ -19,6 +19,8 @@ export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://scoop.store";
+
 export async function generateMetadata({
   params,
 }: {
@@ -26,11 +28,30 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const product = getProduct(slug);
+  if (!product) {
+    return { title: "Not found", robots: { index: false, follow: false } };
+  }
+
+  const url = `/product/${product.slug}`;
+  const description = `${product.name} in ${product.color} — €${product.price}. Part of the ${product.category} edit at Scoop, cut clean and scooped in gelato colours.`;
+
   return {
-    title: product ? `${product.name} — Scoop` : "Not found — Scoop",
-    description: product
-      ? `${product.name} in ${product.color}. €${product.price}.`
-      : undefined,
+    title: product.name,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website",
+      title: `${product.name} · Scoop`,
+      description,
+      url,
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: product.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${product.name} · Scoop`,
+      description,
+      images: ["/og.png"],
+    },
   };
 }
 
@@ -47,8 +68,30 @@ export default async function ProductPage({
     .filter((p) => p.category === product.category && p.slug !== product.slug)
     .slice(0, 4);
 
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: `${product.name} in ${product.color}. Part of the ${product.category} edit at Scoop.`,
+    color: product.color,
+    category: product.category,
+    image: `${SITE_URL}/og.png`,
+    brand: { "@type": "Brand", name: "Scoop" },
+    offers: {
+      "@type": "Offer",
+      price: product.price,
+      priceCurrency: "EUR",
+      availability: "https://schema.org/InStock",
+      url: `${SITE_URL}/product/${product.slug}`,
+    },
+  };
+
   return (
     <main className="min-h-screen px-5 pb-24 pt-28 sm:px-10 sm:pt-36">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
       <div className="mx-auto max-w-[1550px]">
         {/* Breadcrumb */}
         <nav className="mb-6 flex items-center gap-2 text-base text-[#1a1410]/50 sm:mb-8">
@@ -66,7 +109,7 @@ export default async function ProductPage({
           {/* Image (sticky on desktop) */}
           <div className="lg:sticky lg:top-28">
             <div
-              className="relative flex aspect-[5/4] items-center justify-center overflow-hidden rounded-[2.5rem] p-6 lg:aspect-square"
+              className="relative flex aspect-5/4 items-center justify-center overflow-hidden rounded-[2.5rem] p-6 lg:aspect-square"
               style={{ backgroundColor: bgFor(product) }}
             >
               <ProductImage
@@ -83,7 +126,7 @@ export default async function ProductPage({
               {product.category}
             </span>
 
-            <h1 className="mt-5 text-5xl font-black leading-none tracking-tighter text-[#1a1410] sm:text-7xl">
+            <h1 className="mt-5 text-4xl font-black leading-none tracking-tighter text-[#1a1410] sm:text-5xl">
               {product.name}
             </h1>
 
@@ -141,7 +184,7 @@ export default async function ProductPage({
         {/* Related */}
         {related.length > 0 && (
           <section className="mt-24 sm:mt-32">
-            <h2 className="mb-8 text-4xl font-black leading-none tracking-tighter text-[#1a1410] sm:mb-12 sm:text-6xl lg:text-7xl">
+            <h2 className="mb-8 text-3xl font-black leading-none tracking-tighter text-[#1a1410] sm:mb-12 sm:text-5xl">
               Another scoop?
             </h2>
             <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4">
