@@ -91,7 +91,10 @@ export default function CartDrawer() {
         </div>
 
         {/* items */}
-        <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">
+        <div
+          data-lenis-prevent
+          className="min-h-0 flex-1 overflow-y-auto px-6 py-5"
+        >
           {lines.length === 0 ? (
             <p className="py-16 text-center text-lg text-[#1a1410]/50">
               Your bag is empty.

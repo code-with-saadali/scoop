@@ -50,7 +50,7 @@ export default function Categories() {
               onMouseEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
               style={{ backgroundColor: c.bg }}
-              className={`group relative h-[62vh] max-h-[640px] min-h-[380px] shrink-0 snap-start overflow-hidden rounded-[2rem] transition-[flex-grow] duration-500 ease-[cubic-bezier(.22,1,.36,1)] md:shrink ${
+              className={`group relative h-[46vh] max-h-[640px] min-h-[300px] shrink-0 snap-start overflow-hidden rounded-[2rem] transition-[flex-grow] duration-500 ease-[cubic-bezier(.22,1,.36,1)] sm:h-[62vh] sm:min-h-[380px] md:shrink ${
                 isActive
                   ? "w-[82%] sm:w-[70%] md:w-auto md:flex-[2.6]"
                   : "w-[60%] sm:w-[46%] md:w-auto md:flex-[1]"

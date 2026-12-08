@@ -75,7 +75,7 @@ export default function AddToBag({ product }: { product: Product }) {
 
         <button
           onClick={handleAdd}
-          className="flex h-14 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#1a1410] pl-7 pr-2 text-base font-semibold text-white transition-transform duration-200 hover:scale-[1.02] active:scale-95"
+          className="flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#1a1410] pl-7 pr-2 text-base font-semibold text-white transition-transform duration-200 hover:scale-[1.02] active:scale-95 sm:w-auto sm:flex-1"
         >
           {added ? "Added to bag" : "Add to bag"}
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15">

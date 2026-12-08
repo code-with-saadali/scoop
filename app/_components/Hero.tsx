@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { getByCell, sizesFor } from "./catalog";
+import { useCart } from "./CartContext";
 import { type Kind } from "./Garment";
 
 type Gender = "women" | "men";
@@ -107,19 +109,22 @@ const nextTheme = (prev: number) => {
   return n;
 };
 
+// Which column of the sprite each piece maps to (shared by the sprite image
+// and the "Add the look" button, which resolves the real catalog product).
+const SPRITE_COL: Record<string, number> = {
+  "Corduroy jacket": 0, "Chore jacket": 0, "Satin blouse": 1,
+  "Wool blazer": 2, "Cotton cardigan": 3, "Knit cardigan": 3,
+  "Cream knit": 4, "Utility overshirt": 5,
+  "Cigarette trousers": 0, "Pleated trousers": 0, "Satin midi skirt": 1,
+  "Wide trousers": 2, "Chino trousers": 2, "Olive trousers": 3,
+  "Pleat trousers": 4, "Grey trousers": 5,
+  "Suede loafer": 0, "Burgundy loafer": 1, "Ballet flat": 2,
+  "Tan loafer": 3, "Derby shoe": 4,
+};
+
 function PieceImage({ piece }: { piece: Piece }) {
   const isBottom = piece.kind === "trousers" || piece.kind === "skirt";
   const isShoe = piece.kind === "loafer";
-  const columns: Record<string, number> = {
-    "Corduroy jacket": 0, "Chore jacket": 0, "Satin blouse": 1,
-    "Wool blazer": 2, "Cotton cardigan": 3, "Knit cardigan": 3,
-    "Cream knit": 4, "Utility overshirt": 5,
-    "Cigarette trousers": 0, "Pleated trousers": 0, "Satin midi skirt": 1,
-    "Wide trousers": 2, "Chino trousers": 2, "Olive trousers": 3,
-    "Pleat trousers": 4, "Grey trousers": 5,
-    "Suede loafer": 0, "Burgundy loafer": 1, "Ballet flat": 2,
-    "Tan loafer": 3, "Derby shoe": 4,
-  };
   const height = isShoe ? 194 : isBottom ? 475 : 355;
   const offset = isShoe ? 830 : isBottom ? 355 : 0;
   return (
@@ -131,7 +136,7 @@ function PieceImage({ piece }: { piece: Piece }) {
         backgroundImage: "url('/images/fashion-catalog.png')",
         backgroundRepeat: "no-repeat",
         backgroundSize: `600% ${(1024 / height) * 100}%`,
-        backgroundPosition: `${(columns[piece.name] ?? 0) * 20}% ${(offset / (1024 - height)) * 100}%`,
+        backgroundPosition: `${(SPRITE_COL[piece.name] ?? 0) * 20}% ${(offset / (1024 - height)) * 100}%`,
       }}
     />
   );
@@ -244,11 +249,13 @@ function Row({
 /* --------------------------------- hero ----------------------------------- */
 
 export default function Hero() {
+  const { add } = useCart();
   const [gender, setGender] = useState<Gender>("women");
   const [pos, setPos] = useState<Record<Slot, number>>({ top: 0, bottom: 0, shoes: 0 });
   const [themeIdx, setThemeIdx] = useState(0);
   const [tick, setTick] = useState(0);
   const [pitch, setPitch] = useState(0);
+  const [added, setAdded] = useState(false);
   const dragCount = useRef(0);
 
   const pool = catalog[gender];
@@ -306,6 +313,30 @@ export default function Hero() {
     shoes: pool.shoes[mod(pos.shoes, pool.shoes.length)],
   };
   const total = current.top.price + current.bottom.price + current.shoes.price;
+
+  const handleAddLook = () => {
+    slots.forEach((slot) => {
+      const piece = current[slot];
+      const cartSlot = (slot === "shoes" ? "shoe" : slot) as
+        | "top"
+        | "bottom"
+        | "shoe";
+      const product = getByCell(cartSlot, SPRITE_COL[piece.name] ?? 0);
+      if (!product) return;
+      const sizes = sizesFor(product.slot);
+      add({
+        slug: product.slug,
+        name: product.name,
+        color: product.color,
+        price: product.price,
+        slot: product.slot,
+        col: product.col,
+        size: sizes[Math.floor(sizes.length / 2)],
+      });
+    });
+    setAdded(true);
+    window.setTimeout(() => setAdded(false), 1800);
+  };
 
   return (
     <section
@@ -416,13 +447,25 @@ export default function Hero() {
             <p className="text-xs text-[#1a1410]/60">The look</p>
             <p className="text-2xl font-semibold leading-none text-[#1a1410]">€{total}</p>
           </div>
-          <button className="flex cursor-pointer items-center gap-1.5 rounded-full bg-white/80 px-4 py-3 text-sm font-semibold text-[#1a1410] backdrop-blur-md transition-transform duration-200 hover:scale-[1.03] active:scale-95 sm:gap-2 sm:px-6 sm:py-3.5 sm:text-base">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-              <path d="M6 8h12l-1 12H7L6 8Z" />
-              <path d="M9 8a3 3 0 0 1 6 0" />
+          <button
+            onClick={handleAddLook}
+            aria-label="Add the look to bag"
+            className="flex cursor-pointer items-center gap-1.5 rounded-full bg-white/80 px-4 py-3 text-sm font-semibold text-[#1a1410] backdrop-blur-md transition-transform duration-200 hover:scale-[1.03] active:scale-95 sm:gap-2 sm:px-6 sm:py-3.5 sm:text-base"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              {added ? (
+                <path d="M5 13l4 4L19 7" />
+              ) : (
+                <>
+                  <path d="M6 8h12l-1 12H7L6 8Z" />
+                  <path d="M9 8a3 3 0 0 1 6 0" />
+                </>
+              )}
             </svg>
-            <span className="hidden sm:inline">Add the look</span>
-            <span className="sm:hidden">Add · €{total}</span>
+            <span className="hidden sm:inline">
+              {added ? "Added to bag" : "Add the look"}
+            </span>
+            <span className="sm:hidden">{added ? "Added" : `Add · €${total}`}</span>
           </button>
         </div>
       </div>

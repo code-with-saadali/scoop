@@ -4,6 +4,7 @@ import { satoshi } from "./fonts";
 import "./globals.css";
 import Navbar from "./_components/Navbar";
 import Footer from "./_components/Footer";
+import SmoothScroll from "./_components/SmoothScroll";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://scoop.store";
 const SITE_DESC =
@@ -93,10 +94,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
         />
-        <CartProvider>
-          <Navbar />
-          {children} <Footer />
-        </CartProvider>
+        <SmoothScroll>
+          <CartProvider>
+            <Navbar />
+            {children} <Footer />
+          </CartProvider>
+        </SmoothScroll>
       </body>
     </html>
   );

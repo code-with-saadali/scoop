@@ -95,7 +95,7 @@ export default function Looks({ heading = true }: { heading?: boolean }) {
               key={look.flavour}
               style={{ backgroundColor: look.bg }}
               // height = viewport - 10rem, width = kinaron tak (max 1400px)
-              className={`sticky ${stickyTop[idx % stickyTop.length]} mx-auto mb-16 grid h-[calc(100dvh-10rem)] max-w-[1400px] grid-rows-[minmax(0,1fr)_auto] gap-3 rounded-[2rem] p-3 shadow-[0_-10px_40px_rgba(0,0,0,0.06)] sm:p-4 lg:grid-cols-[0.9fr_1fr] lg:grid-rows-[minmax(0,1fr)] lg:gap-8`}
+              className={`sm:sticky ${stickyTop[idx % stickyTop.length]} mx-auto mb-10 grid h-[68dvh] max-w-[1400px] grid-rows-[minmax(0,1fr)_auto] gap-3 rounded-[2rem] p-3 shadow-[0_-10px_40px_rgba(0,0,0,0.06)] sm:mb-16 sm:h-[calc(100dvh-10rem)] sm:p-4 lg:grid-cols-[0.9fr_1fr] lg:grid-rows-[minmax(0,1fr)] lg:gap-8`}
             >
               {/* Left: sirf ek piece (shirt ya shoes) */}
               <div
