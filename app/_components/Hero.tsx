@@ -87,15 +87,15 @@ const catalog: Record<Gender, Record<Slot, Piece[]>> = {
 };
 
 const rowBox: Record<Slot, string> = {
-  top: "top-0 h-[43%] z-[2]",
-  bottom: "top-[40%] h-[49%] z-[1]",
-  shoes: "bottom-0 h-[19%] z-[3]",
+  top: "top-0 h-[46%] z-[2]",
+  bottom: "top-[34%] h-[53%] z-[1]",
+  shoes: "bottom-0 h-[21%] z-[3]",
 };
 
 const pillPos: Record<Slot, string> = {
-  top: "top-[20%]",
-  bottom: "top-[61%]",
-  shoes: "top-[95%]",
+  top: "top-[22%]",
+  bottom: "top-[60%]",
+  shoes: "top-[93%]",
 };
 
 const mod = (n: number, m: number) => ((n % m) + m) % m;
@@ -125,18 +125,18 @@ const SPRITE_COL: Record<string, number> = {
 function PieceImage({ piece }: { piece: Piece }) {
   const isBottom = piece.kind === "trousers" || piece.kind === "skirt";
   const isShoe = piece.kind === "loafer";
-  const height = isShoe ? 194 : isBottom ? 475 : 355;
-  const offset = isShoe ? 830 : isBottom ? 355 : 0;
+  const slot = isShoe ? "shoe" : isBottom ? "bottom" : "top";
+  const col = SPRITE_COL[piece.name] ?? 0;
   return (
     <div
       role="img"
       aria-label={piece.name}
       className="h-full w-full"
       style={{
-        backgroundImage: "url('/images/fashion-catalog.png')",
+        backgroundImage: `url('/images/catalog/${slot}-${col}.webp')`,
         backgroundRepeat: "no-repeat",
-        backgroundSize: `600% ${(1024 / height) * 100}%`,
-        backgroundPosition: `${(SPRITE_COL[piece.name] ?? 0) * 20}% ${(offset / (1024 - height)) * 100}%`,
+        backgroundSize: "100% 100%",
+        backgroundPosition: "center",
       }}
     />
   );
@@ -264,7 +264,7 @@ export default function Hero() {
   useEffect(() => {
     const update = () => {
       const w = window.innerWidth;
-      setPitch(w < 640 ? w * 0.42 : w * 0.15);
+      setPitch(w < 640 ? w * 0.38 : w * 0.135);
     };
     update();
     window.addEventListener("resize", update);
@@ -376,7 +376,7 @@ export default function Hero() {
       </h1>
 
       {/* layer 10: stage with the 3 sliding lines (above the word) */}
-      <div className="relative z-10 mt-4 h-[68svh] w-full mix-blend-multiply sm:mt-6">
+      <div className="relative z-10 mt-4 h-[68svh] w-full sm:mt-6">
         {pitch > 0 &&
           slots.map((slot) => (
             <Row

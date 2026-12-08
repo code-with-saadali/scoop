@@ -34,7 +34,7 @@ export const categories: Category[] = [
   "Shoes",
 ];
 
-/* Each product maps to one cell of the /images/fashion-catalog.png sprite. */
+/* Each product maps to its own transparent image: /images/catalog/{slot}-{col}.webp */
 const raw: RawProduct[] = [
   // Tops (row 1)
   { name: "Corduroy jacket", color: "Tobacco", price: 260, category: "Outerwear", slot: "top", col: 0, isNew: true },

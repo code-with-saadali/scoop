@@ -68,11 +68,8 @@ export default function Categories() {
                 isActive ? "md:flex-[2.6]" : "md:flex-[1]"
               }`}
             >
-              {/* product image — sits directly on the coloured card so
-                  mix-blend-multiply can drop the sprite's white background.
-                  No transform/opacity/filter wrapper around it (those create a
-                  stacking context that isolates the blend and brings the white
-                  back). */}
+              {/* product image — transparent PNG/webp, so it drops cleanly on
+                  the coloured card without any blend mode. */}
               <div className="absolute inset-0 flex items-center justify-center p-4 pb-16">
                 <ProductImage slot={c.slot} col={c.col} style={{ height: c.imgH }} />
               </div>
