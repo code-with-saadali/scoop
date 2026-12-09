@@ -151,6 +151,73 @@ export const sizesFor = (slot: Slot): string[] =>
 
 export const GELATO = ["#d7e8bf", "#f4cdd7", "#f6e9a6", "#cdd7f3", "#f8d6bd"];
 
-/** Deterministic gelato colour for a product (stable across pages). */
+/**
+ * Soft background tint for each product colour name. Kept light enough that the
+ * dark text (#1a1410) stays readable — a true black/navy card would clash — but
+ * clearly in the colour family of the garment.
+ */
+const COLOR_BG: Record<string, string> = {
+  Tobacco: "#e3d5c3",
+  Rose: "#f4cdd7",
+  "Dusty blue": "#cdd7f3",
+  Butter: "#f6e9a6",
+  Ecru: "#ece4d3",
+  Olive: "#d7e0b5",
+  "Sky blue": "#cfe4f2",
+  "Blue stripe": "#d2ddf0",
+  Houndstooth: "#ddd9d2",
+  Ivory: "#f1ead9",
+  White: "#ece7dd",
+  Black: "#d8d6d2",
+  Sky: "#cfe4f2",
+  Taupe: "#ddd2c4",
+  Petrol: "#bcd3d2",
+  Grey: "#dcdcdc",
+  Khaki: "#ddd6b9",
+  Stone: "#e0dace",
+  Indigo: "#cdd2ee",
+  "Washed blue": "#d3e0ee",
+  Navy: "#ccd3e6",
+  Charcoal: "#d6d6d8",
+  Burgundy: "#ecc9cf",
+  Tan: "#e7d6bd",
+  Cream: "#f1e9d6",
+  Brown: "#ddcbb6",
+};
+
+/** Background colour for a product — tinted to match its own colour. */
 export const bgFor = (p: Product) =>
-  GELATO[products.indexOf(p) % GELATO.length];
+  COLOR_BG[p.color] ?? GELATO[products.indexOf(p) % GELATO.length];
+
+/** True colour swatch for each product colour name (used for colour dots). */
+const COLOR_HEX: Record<string, string> = {
+  Tobacco: "#9b6a43",
+  Rose: "#e39ab1",
+  "Dusty blue": "#8fa6c4",
+  Butter: "#f0d583",
+  Ecru: "#ddd1b6",
+  Olive: "#717d41",
+  "Sky blue": "#9ecae8",
+  "Blue stripe": "#a9c0e0",
+  Houndstooth: "#b2aca2",
+  Ivory: "#f3ecda",
+  White: "#ffffff",
+  Black: "#1c1c1c",
+  Sky: "#9ecae8",
+  Taupe: "#b0a089",
+  Petrol: "#5f8a8b",
+  Grey: "#b7b7b7",
+  Khaki: "#bdb17a",
+  Stone: "#cfc6b4",
+  Indigo: "#46508c",
+  "Washed blue": "#9db8d2",
+  Navy: "#2c3659",
+  Charcoal: "#4a4a4e",
+  Burgundy: "#7d2b3a",
+  Tan: "#c79a68",
+  Cream: "#f1e7cf",
+  Brown: "#7a5230",
+};
+
+/** The product's real colour as a hex value (for colour swatches/dots). */
+export const colorFor = (p: Product) => COLOR_HEX[p.color] ?? "#1a1410";

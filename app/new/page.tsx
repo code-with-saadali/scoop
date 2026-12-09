@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import ProductCard from "../_components/ProductCard";
 import Reveal from "../_components/Reveal";
-import { GELATO, products } from "../_components/catalog";
+import { bgFor, products } from "../_components/catalog";
 
 export const metadata: Metadata = {
   title: "New in",
@@ -34,7 +34,7 @@ export default function NewPage() {
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
             {newArrivals.map((p, i) => (
               <Reveal key={p.name} delay={(i % 4) * 60}>
-                <ProductCard product={p} bg={GELATO[i % GELATO.length]} />
+                <ProductCard product={p} bg={bgFor(p)} />
               </Reveal>
             ))}
           </div>

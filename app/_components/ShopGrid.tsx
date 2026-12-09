@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { categories, GELATO, products, type Category } from "./catalog";
+import { bgFor, categories, products, type Category } from "./catalog";
 import ProductCard from "./ProductCard";
 import Reveal from "./Reveal";
 
@@ -42,7 +42,7 @@ export default function ShopGrid() {
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
         {list.map((p, i) => (
           <Reveal key={`${filter}-${p.name}`} delay={(i % 4) * 60}>
-            <ProductCard product={p} bg={GELATO[i % GELATO.length]} />
+            <ProductCard product={p} bg={bgFor(p)} />
           </Reveal>
         ))}
       </div>

@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AddToBag from "../../_components/AddToBag";
-import { bgFor, getProduct, products } from "../../_components/catalog";
+import { bgFor, colorFor, getProduct, products } from "../../_components/catalog";
 import ProductCard from "../../_components/ProductCard";
 import ProductImage, { type Slot } from "../../_components/ProductImage";
+import RecentlyViewed from "../../_components/RecentlyViewed";
 import Reveal from "../../_components/Reveal";
 
 const IMG_H: Record<Slot, string> = { top: "76%", bottom: "86%", shoe: "42%" };
@@ -137,7 +138,7 @@ export default async function ProductPage({
               <span className="flex items-center gap-2 rounded-full bg-white/70 px-4 py-3 text-base text-[#1a1410]/70">
                 <span
                   className="rounded-full border border-black/10 p-2"
-                  style={{ backgroundColor: bgFor(product) }}
+                  style={{ backgroundColor: colorFor(product) }}
                 />
                 {product.color}
               </span>
@@ -196,6 +197,9 @@ export default async function ProductPage({
             </div>
           </section>
         )}
+
+        {/* Recently viewed — records this product and lists earlier views */}
+        <RecentlyViewed currentSlug={product.slug} />
       </div>
     </main>
   );
