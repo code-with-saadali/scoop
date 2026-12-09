@@ -1,6 +1,0 @@
-Mode: built-in image_gen.
-Asset: fashion-catalog.png. Referenced as a CSS sprite sheet by Hero.tsx.
-Final generation prompt:
-Create a fashion ecommerce product photography contact sheet. Background must be PURE SOLID WHITE #ffffff throughout, absolutely no gradients, no glows, no colored backgrounds, no shadows outside products. 1536x1024 canvas. Six columns, three rows. First row y=0-350: brown corduroy blazer, burgundy bow blouse, navy blazer, butter yellow cardigan, cream sweater, olive utility jacket. Second row y=350-780: black cigarette trousers, light blue satin midi skirt, taupe wide trousers, olive trousers, ivory trousers, grey trousers. Third row y=780-1024: black suede loafers pair, burgundy loafers pair, cream ballet flats pair, tan loafers pair, brown derby pair, cream sneakers pair. Each column exactly 256px wide. Fully isolated front view invisible mannequin garments, no person no hanger. All complete products separated with white space, real luxurious fabric texture and natural folds. Shoes three quarter view. White background studio catalog photo. No text or grid lines.
-
-Transparency requests did not produce an alpha channel. The final opaque white catalog is blended using CSS multiply. Products therefore pick up the backdrop color slightly; these are not transparent cutouts or exact reproductions of the reference products.

@@ -34,7 +34,7 @@ export const categories: Category[] = [
   "Shoes",
 ];
 
-/* Each product maps to its own transparent image: /images/catalog/{slot}-{col}.webp */
+/* Each product maps to its own transparent image via imageSrc(slot, col). */
 const raw: RawProduct[] = [
   // Tops (row 1)
   { name: "Corduroy jacket", color: "Tobacco", price: 260, category: "Outerwear", slot: "top", col: 0, isNew: true },
@@ -43,6 +43,11 @@ const raw: RawProduct[] = [
   { name: "Cashmere cardigan", color: "Butter", price: 360, category: "Knitwear & Tops", slot: "top", col: 3, isNew: true },
   { name: "Cable crewneck", color: "Ecru", price: 240, category: "Knitwear & Tops", slot: "top", col: 4 },
   { name: "Suede overshirt", color: "Olive", price: 220, category: "Outerwear", slot: "top", col: 5, isNew: true },
+  { name: "Poplin shirt", color: "Sky blue", price: 120, category: "Knitwear & Tops", slot: "top", col: 6, isNew: true },
+  { name: "Striped shirt", color: "Blue stripe", price: 130, category: "Knitwear & Tops", slot: "top", col: 7 },
+  { name: "Check blazer", color: "Houndstooth", price: 280, category: "Tailoring", slot: "top", col: 8, isNew: true },
+  { name: "Ivory blazer", color: "Ivory", price: 270, category: "Tailoring", slot: "top", col: 9 },
+  { name: "Oxford shirt", color: "White", price: 110, category: "Knitwear & Tops", slot: "top", col: 10 },
 
   // Bottoms (row 2)
   { name: "Cigarette trousers", color: "Black", price: 195, category: "Trousers & Skirts", slot: "bottom", col: 0 },
@@ -51,6 +56,12 @@ const raw: RawProduct[] = [
   { name: "Olive trousers", color: "Petrol", price: 185, category: "Trousers & Skirts", slot: "bottom", col: 3 },
   { name: "Ecru wide trousers", color: "Ecru", price: 160, category: "Trousers & Skirts", slot: "bottom", col: 4 },
   { name: "Pleated trousers", color: "Grey", price: 195, category: "Trousers & Skirts", slot: "bottom", col: 5, isNew: true },
+  { name: "Cargo trousers", color: "Khaki", price: 170, category: "Trousers & Skirts", slot: "bottom", col: 6, isNew: true },
+  { name: "Cotton chinos", color: "Stone", price: 140, category: "Trousers & Skirts", slot: "bottom", col: 7 },
+  { name: "Denim trousers", color: "Indigo", price: 150, category: "Trousers & Skirts", slot: "bottom", col: 8 },
+  { name: "Slim jeans", color: "Washed blue", price: 160, category: "Trousers & Skirts", slot: "bottom", col: 9, isNew: true },
+  { name: "Navy trousers", color: "Navy", price: 185, category: "Trousers & Skirts", slot: "bottom", col: 10 },
+  { name: "Pinstripe trousers", color: "Charcoal", price: 200, category: "Trousers & Skirts", slot: "bottom", col: 11, isNew: true },
 
   // Shoes (row 3)
   { name: "Patent loafer", color: "Black", price: 180, category: "Shoes", slot: "shoe", col: 0 },
@@ -59,7 +70,71 @@ const raw: RawProduct[] = [
   { name: "Kitten slingback", color: "Tan", price: 290, category: "Shoes", slot: "shoe", col: 3, isNew: true },
   { name: "Polished derby", color: "Black", price: 260, category: "Shoes", slot: "shoe", col: 4 },
   { name: "Satin mule", color: "Cream", price: 260, category: "Shoes", slot: "shoe", col: 5, isNew: true },
+  { name: "Leather boots", color: "Brown", price: 320, category: "Shoes", slot: "shoe", col: 6, isNew: true },
+  { name: "Chelsea boots", color: "Black", price: 300, category: "Shoes", slot: "shoe", col: 7 },
+  { name: "Suede runners", color: "Grey", price: 190, category: "Shoes", slot: "shoe", col: 8, isNew: true },
+  { name: "Canvas sneakers", color: "White", price: 150, category: "Shoes", slot: "shoe", col: 9 },
 ];
+
+/**
+ * Each (slot, col) maps to one of the new product images in
+ * /public/imges/{Tops|Pants|Shoes}/*.webp. This is the single source of truth
+ * for image paths — both ProductImage and the hero resolve through imageSrc().
+ */
+const IMAGE_FOLDER: Record<Slot, string> = {
+  top: "Tops",
+  bottom: "Pants",
+  shoe: "Shoes",
+};
+
+const IMAGE_FILES: Record<Slot, string[]> = {
+  top: [
+    "Brown-Blazer", // 0
+    "Rose-Blouse",  // 1
+    "Navy-Blazer",  // 2
+    "Camel-Blazer", // 3
+    "White-Shirt",  // 4
+    "Green-Polo",   // 5
+    "Blue-Shirt",   // 6
+    "Blue-Stripe",  // 7
+    "Check-Blazer", // 8
+    "Ivory-Blazer", // 9
+    "White-Oxford", // 10
+  ],
+  bottom: [
+    "Black",         // 0
+    "Linen",         // 1
+    "Camel",         // 2
+    "Olive",         // 3
+    "Cream",         // 4
+    "Pleated",       // 5
+    "Cargo",         // 6
+    "Chinos",        // 7
+    "Denim",         // 8
+    "Jeans",         // 9
+    "Navy-Trousers", // 10
+    "Pinstripe",     // 11
+  ],
+  shoe: [
+    "Loafers",       // 0
+    "Brogues",       // 1
+    "Flats",         // 2
+    "Heels",         // 3
+    "Oxford",        // 4
+    "Pumps",         // 5
+    "Boots",         // 6
+    "Chelsea-Boots", // 7
+    "Runners",       // 8
+    "Sneakers",      // 9
+  ],
+};
+
+/** Resolve the public image URL for a catalog cell. */
+export const imageSrc = (slot: Slot, col: number) => {
+  const files = IMAGE_FILES[slot];
+  const file = files[col] ?? files[0];
+  return `/imges/${IMAGE_FOLDER[slot]}/${file}.webp`;
+};
 
 export const products: Product[] = raw.map((p) => ({ ...p, slug: slugify(p.name) }));
 

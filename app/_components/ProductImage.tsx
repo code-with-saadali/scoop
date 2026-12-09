@@ -1,15 +1,18 @@
 /**
  * Renders one garment from its own transparent image in
- * /images/catalog/{slot}-{col}.webp. The white background has been cut out, so
- * no blend mode is needed — the garment sits cleanly on any surface.
+ * /imges/{Tops|Pants|Shoes}/*.webp (resolved via catalog's imageSrc). The white
+ * background has been cut out, so no blend mode is needed — the garment sits
+ * cleanly on any surface.
  */
+
+import { imageSrc } from "./catalog";
 
 export type Slot = "top" | "bottom" | "shoe";
 
 export const RATIO: Record<Slot, number> = {
-  top: 256 / 355,
-  bottom: 256 / 475,
-  shoe: 256 / 194,
+  top: 418 / 627,
+  bottom: 341 / 768,
+  shoe: 1,
 };
 
 export default function ProductImage({
@@ -29,7 +32,7 @@ export default function ProductImage({
       className={className}
       style={{
         aspectRatio: RATIO[slot],
-        backgroundImage: `url('/images/catalog/${slot}-${col}.webp')`,
+        backgroundImage: `url('${imageSrc(slot, col)}')`,
         backgroundRepeat: "no-repeat",
         backgroundSize: "contain",
         backgroundPosition: "center",

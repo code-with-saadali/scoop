@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { getByCell, sizesFor } from "./catalog";
+import { getByCell, imageSrc, sizesFor } from "./catalog";
 import { useCart } from "./CartContext";
 import { type Kind } from "./Garment";
 
@@ -13,7 +13,6 @@ const INTERVAL = 4200;
 const THEME_MS = 1400;
 const slots: Slot[] = ["top", "bottom", "shoes"];
 
-// +1 = right se left, -1 = left se right
 const dirs: Record<Slot, 1 | -1> = {
   top: -1,
   bottom: 1,
@@ -30,13 +29,13 @@ const themes = [
 ];
 
 const RATIO: Record<Kind, number> = {
-  jacket: 256 / 355,
-  shirt: 256 / 355,
-  blouse: 256 / 355,
-  knit: 256 / 355,
-  trousers: 256 / 475,
-  skirt: 256 / 475,
-  loafer: 256 / 194,
+  jacket: 418 / 627,
+  shirt: 418 / 627,
+  blouse: 418 / 627,
+  knit: 418 / 627,
+  trousers: 341 / 768,
+  skirt: 341 / 768,
+  loafer: 1,
 };
 
 const catalog: Record<Gender, Record<Slot, Piece[]>> = {
@@ -133,9 +132,9 @@ function PieceImage({ piece }: { piece: Piece }) {
       aria-label={piece.name}
       className="h-full w-full"
       style={{
-        backgroundImage: `url('/images/catalog/${slot}-${col}.webp')`,
+        backgroundImage: `url('${imageSrc(slot, col)}')`,
         backgroundRepeat: "no-repeat",
-        backgroundSize: "100% 100%",
+        backgroundSize: "contain",
         backgroundPosition: "center",
       }}
     />
