@@ -2,7 +2,7 @@ import Link from "next/link";
 import { type Product } from "./catalog";
 import ProductImage, { type Slot } from "./ProductImage";
 
-const IMG_H: Record<Slot, string> = { top: "78%", bottom: "88%", shoe: "40%" };
+const IMG_H: Record<Slot, string> = { top: "84%", bottom: "92%", shoe: "50%" };
 
 export default function ProductCard({
   product,

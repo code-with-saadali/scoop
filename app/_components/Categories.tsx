@@ -15,11 +15,11 @@ type Category = {
 };
 
 const categories: Category[] = [
-  { name: "Outerwear", href: "/shop", pieces: 5, bg: "#d7e8bf", slot: "top", col: 0, imgH: "52%" },
-  { name: "Knitwear & Tops", href: "/shop", pieces: 4, bg: "#f6e9a6", slot: "top", col: 4, imgH: "52%" },
-  { name: "Tailoring", href: "/shop", pieces: 3, bg: "#cdd7f3", slot: "top", col: 2, imgH: "58%" },
-  { name: "Trousers & Skirts", href: "/shop", pieces: 13, bg: "#f4cdd7", slot: "bottom", col: 1, imgH: "66%" },
-  { name: "Shoes", href: "/shop", pieces: 17, bg: "#f8d6bd", slot: "shoe", col: 1, imgH: "26%" },
+  { name: "Outerwear", href: "/shop", pieces: 5, bg: "#d7e8bf", slot: "top", col: 0, imgH: "60%" },
+  { name: "Knitwear & Tops", href: "/shop", pieces: 4, bg: "#f6e9a6", slot: "top", col: 4, imgH: "60%" },
+  { name: "Tailoring", href: "/shop", pieces: 3, bg: "#cdd7f3", slot: "top", col: 2, imgH: "66%" },
+  { name: "Trousers & Skirts", href: "/shop", pieces: 13, bg: "#f4cdd7", slot: "bottom", col: 1, imgH: "74%" },
+  { name: "Shoes", href: "/shop", pieces: 17, bg: "#f8d6bd", slot: "shoe", col: 1, imgH: "34%" },
 ];
 
 export default function Categories() {

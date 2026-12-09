@@ -66,7 +66,7 @@ const looks: Look[] = [
 ];
 
 // left card mein hero piece ki height (image area ke %)
-const HERO_H: Record<Slot, string> = { top: "76%", bottom: "86%", shoe: "42%" };
+const HERO_H: Record<Slot, string> = { top: "84%", bottom: "92%", shoe: "52%" };
 
 // har card thora neeche stick hota hai, offset chhota taake sab viewport mein rahein
 const stickyTop = ["top-24", "top-[6.75rem]", "top-[7.5rem]", "top-[8.25rem]"];
@@ -95,7 +95,7 @@ export default function Looks({ heading = true }: { heading?: boolean }) {
               key={look.flavour}
               style={{ backgroundColor: look.bg }}
               // height = viewport - 10rem, width = kinaron tak (max 1400px)
-              className={`sm:sticky ${stickyTop[idx % stickyTop.length]} mx-auto mb-10 grid h-[72svh] max-w-[1400px] grid-rows-[minmax(0,1fr)_auto] gap-3 rounded-[2rem] p-3 shadow-[0_-10px_40px_rgba(0,0,0,0.06)] sm:mb-16 sm:h-[calc(100svh-10rem)] sm:p-4 lg:grid-cols-[0.9fr_1fr] lg:grid-rows-[minmax(0,1fr)] lg:gap-8`}
+              className={`sm:sticky ${stickyTop[idx % stickyTop.length]} mx-auto mb-10 grid h-[72svh] max-w-[1550px] grid-rows-[minmax(0,1fr)_auto] gap-3 rounded-[2rem] p-3 shadow-[0_-10px_40px_rgba(0,0,0,0.06)] sm:mb-16 sm:h-[calc(100svh-10rem)] sm:p-4 lg:grid-cols-[0.9fr_1fr] lg:grid-rows-[minmax(0,1fr)] lg:gap-8`}
             >
               {/* Left: sirf ek piece (shirt ya shoes) */}
               <div

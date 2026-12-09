@@ -8,7 +8,7 @@ import ProductImage from "../../_components/ProductImage";
 
 const TRY = ["Loafer", "Blazer", "Trousers", "Suede", "Knit"];
 
-const IMG_H = { top: "78%", bottom: "88%", shoe: "40%" } as const;
+const IMG_H = { top: "84%", bottom: "92%", shoe: "50%" } as const;
 
 export default function SearchView() {
   const [q, setQ] = useState("");
@@ -24,18 +24,17 @@ export default function SearchView() {
   }, [q]);
 
   return (
-    <div className="mx-auto max-w-[1550px] px-5 pb-24 pt-36 sm:px-10 sm:pt-44">
+    <div className="relative min-h-screen px-5 pb-24 pt-36 sm:px-10 sm:pt-44">
+      <div className="mx-auto max-w-[1550px]">
       {/* input */}
-      <label className="flex items-center gap-4 border-b-2 border-[#1a1410] pb-4 sm:gap-6 sm:pb-5">
+      <label className="flex items-center gap-3 border-b-2 border-[#1a1410] pb-4 sm:gap-6 sm:pb-5">
         <svg
-          width="40"
-          height="40"
           viewBox="0 0 24 24"
           fill="none"
           stroke="#1a1410"
           strokeWidth="1.8"
           strokeLinecap="round"
-          className="shrink-0"
+          className="h-7 w-7 shrink-0 sm:h-10 sm:w-10"
         >
           <circle cx="11" cy="11" r="7" />
           <path d="m20 20-3.5-3.5" />
@@ -45,7 +44,7 @@ export default function SearchView() {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search the freezer"
-          className="min-w-0 flex-1 bg-transparent text-3xl font-black leading-none tracking-tighter text-[#1a1410] outline-none placeholder:text-[#1a1410]/50 sm:text-5xl lg:text-6xl"
+          className="min-w-0 flex-1 bg-transparent text-2xl font-black leading-none tracking-tighter text-[#1a1410] outline-none placeholder:text-[#1a1410]/50 sm:text-5xl lg:text-6xl"
         />
       </label>
 
@@ -72,11 +71,11 @@ export default function SearchView() {
           Nothing found for “{q}”.
         </p>
       ) : (
-        <div className="mt-16 grid grid-cols-2 gap-x-4 gap-y-10 sm:mt-24 sm:gap-x-8 lg:grid-cols-4">
+        <div className="mt-16 grid grid-cols-2 gap-3 sm:mt-24 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
           {results.map((p) => (
             <Link key={p.slug} href={`/product/${p.slug}`} className="group block">
               <div
-                className="arch relative flex aspect-[4/5] items-end justify-center overflow-hidden p-6"
+                className="arch relative flex aspect-4/5 items-end justify-center overflow-hidden p-6"
                 style={{ backgroundColor: bgFor(p) }}
               >
                 <ProductImage
@@ -94,6 +93,7 @@ export default function SearchView() {
           ))}
         </div>
       )}
+      </div>
     </div>
   );
 }
